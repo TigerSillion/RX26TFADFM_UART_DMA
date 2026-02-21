@@ -1,0 +1,6 @@
+-MAKEUD_LBG="C:\A_sw_workspace\e2s_workspace\e2workspace_202510\RX26TFADFM_UART_DMA_Motor\HardwareDebug\\RX26TFADFM_UART_DMA_Motor_lbg.ud" 
+-isa=rxv3 
+-lang=c99 
+-head=runtime,stdio,stdlib,string,new 
+-output="RX26TFADFM_UART_DMA_Motor.lib" 
+-nologo

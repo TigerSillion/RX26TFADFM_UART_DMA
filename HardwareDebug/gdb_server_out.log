@@ -1,0 +1,16 @@
+
+GDB Server for Renesas targets.
+	Version 10.3.1.v20250917-074108 [0c24d22c] (Sep 17 2025 16:06:54)
+
+
+Starting server with the following options: 
+        Raw options                : C:\Users\a5140073\.eclipse\com.renesas.platform_1025384504\DebugComp\RX\e2-server-gdb.exe -g E2LITE -t R5F526TF -uConnectionTimeout=30 -uClockSrcHoco=1 -uPTimerClock=120000000 -uAllowClockSourceInternal=1 -uUseFine=1 -uFineBaudRate=1.50 -w 0 -z 0 -uRegisterSetting=0 -uModePin=0 -uChangeStartupBank=0 -uStartupBank=0 -uDebugMode=0 -uExecuteProgram=0 -uIdCode=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF -uresetOnReload=1 -n 0 -uWorkRamAddress=1000 -uverifyOnWritingMemory=0 -uProgReWriteIRom=0 -uProgReWriteDFlash=0 -uhookWorkRamAddr=0xfdd0 -uhookWorkRamSize=0x230 -uOSRestriction=0 -l -uSyncMode=async -uFirstGDB=main --english --gdbVersion=16.2
+
+Connecting to E2LITE, RX Target
+        GDBServer endian           : little
+        Target power from emulator : Off 
+Starting target connection
+Firmware up to date at version '1.12.00.001'
+GDB action 'connect to target', has failed with error report, Failed to set the JTAG clock
+force_kill_gdb()
+Disconnected from the Target Debugger.

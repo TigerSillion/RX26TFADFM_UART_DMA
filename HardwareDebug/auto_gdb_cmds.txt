@@ -1,0 +1,9 @@
+set pagination off
+set confirm off
+set remotetimeout 30
+target extended-remote :55023
+monitor reset
+load
+monitor reset
+continue
+quit

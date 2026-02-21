@@ -1,0 +1,8 @@
+-MAKEUD="C:\A_sw_workspace\e2s_workspace\e2workspace_202510\RX26TFADFM_UART_DMA_Motor\HardwareDebug\\RX26TFADFM_UART_DMA_Motor_c.ud" 
+-input="RX26TFADFM_UART_DMA_Motor.abs" 
+-form=stype 
+-output="RX26TFADFM_UART_DMA_Motor.mot" 
+-byte_count=10 
+-nologo 
+-nomessage 
+-exit
