@@ -445,3 +445,12 @@
 - Scope: Bilingual root README and original Mermaid wiring, DMA flow and command sequence diagrams; no code/configuration changes.
 - Evidence: read current SMC .scfg, .cproject, generated SCI5/DMAC and app port/demo source; compared historical CSV/records. Replayed integer baud candidate algorithm using 120 MHz PCLKA (arithmetic only); startup 2 Mbps SMC setting and 115200 application assertion differ.
 - Validation: checked local Markdown relative links against repository tree, paired guide headings and figure blocks. No new CC-RX compile, flash or board test. Historical records are not current hardware guarantees.
+
+
+## Record 2026-12-30-02
+- Date: 2026-12-30
+- Executor: Codex
+- Scope: README.md, README.en.md, docs/uart-byte-journey.svg, change logs. Documentation only; no MCU or host code changed.
+- Reason: Make the existing detailed guide readable as a hands-on tutorial while preserving its source-specific settings, caveats and archived results.
+- Evidence: Checked current application, generated SCI/DMAC sources, and Python host routines; recreated 0x37 LSB-first wire frame and queue example, computed 8N1 timing and throughput arithmetic. Checked relative Markdown links and diagram source. No new target build, flash or hardware run.
+- Risk: None to firmware functionality; diagrams are conceptual rather than captured.

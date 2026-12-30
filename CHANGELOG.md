@@ -3,6 +3,7 @@
 ## 2026-12-30
 
 ### Documentation
+- Reorganized the root guides as a byte-by-byte hands-on tutorial, with an original SVG, source-line walkthrough, UART timing/ring-buffer arithmetic and the Python handshake and throughput boundaries.
 - Added bilingual root guides with wiring, DMA architecture, UART protocol, build/validation and historical data boundaries.
 - Documented current generated 2 Mbps startup setting versus application/GUI 115200 assumption, candidate arithmetic and TXI/TEI distinction; no firmware changes or new board test.
 
