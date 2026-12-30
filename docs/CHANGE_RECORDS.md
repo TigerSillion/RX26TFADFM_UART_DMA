@@ -439,3 +439,9 @@
   - 2026-02-15: fallback probe over `100k..4M` reported `NOT_FOUND`
 - Conclusion:
   - MCU is not currently in command-responsive runtime state; further automated sweep requires user-side reset/resume first.
+
+## Record 2026-12-30-01
+- Date: 2026-12-30
+- Scope: Bilingual root README and original Mermaid wiring, DMA flow and command sequence diagrams; no code/configuration changes.
+- Evidence: read current SMC .scfg, .cproject, generated SCI5/DMAC and app port/demo source; compared historical CSV/records. Replayed integer baud candidate algorithm using 120 MHz PCLKA (arithmetic only); startup 2 Mbps SMC setting and 115200 application assertion differ.
+- Validation: checked local Markdown relative links against repository tree, paired guide headings and figure blocks. No new CC-RX compile, flash or board test. Historical records are not current hardware guarantees.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30
+
+### Documentation
+- Added bilingual root guides with wiring, DMA architecture, UART protocol, build/validation and historical data boundaries.
+- Documented current generated 2 Mbps startup setting versus application/GUI 115200 assumption, candidate arithmetic and TXI/TEI distinction; no firmware changes or new board test.
+
 ## 2026-02-14
 
 ### Added
