@@ -3,6 +3,7 @@
 ## 2027-01-02
 
 ### Documentation
+- Added four Chinese SVG variants and switched the Chinese root and UartRateTester guides to them. Original English figures, English guides, protocol symbols, numeric results, and historical CSVs are unchanged. SVG geometry and rendered Chinese labels verified; no board test.
 - Added a standalone bilingual UartRateTester guide, original handshake and historical-data diagrams, and an offline archive/divider replay. Preserved the original guide byte-for-byte and all historical CSVs. No MCU, host tester or configuration changes; no serial hardware test.
 
 ## 2026-12-30

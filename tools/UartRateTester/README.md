@@ -24,7 +24,7 @@
 
 整个 RX 数据路径有一个容易误解的地方：DMA0 每次只搬 **1 字节**，目标是临时变量，不是直接写 256 字节 FIFO。DMAC 完成 ISR 把字节放进环形队列并重新设置计数、启动 DMA；前台从队列取出数据；发送路径再逐字节启动 DMAC1 并等待完成标志。256 槽环形队列留一个位置区分空和满，实际容量 255 字节。在 2 Mbaud、8N1 理想连续输入下每 5 µs 一个字节，若完全不消费队列，255 字节约 1.275 ms 填满。该数字只是容量量级，不是目标板可持续吞吐保证。
 
-![A walk through the UART echo path](../../docs/uart-byte-journey.svg)
+![从字节到回显：UART 数据路径](../../docs/uart-byte-journey-zh.svg)
 
 具体实现：[RX/TX 地址绑定](../../src/app/uart_dma/uart_dma_port.c#L191-L197)、[RX 队列 ISR](../../src/app/uart_dma/uart_dma_port.c#L158-L189)、[TX 循环](../../src/app/uart_dma/uart_dma_port.c#L72-L107)、[前台处理](../../src/app/uart_dma/uart_dma_demo.c#L26-L108)。TX 软件完成标志和 TX 引脚最后一个停止位不一定是同一事件；详见[主工程的 byte-by-byte 指南](../../README.md)。
 
@@ -68,7 +68,7 @@ python tools\UartRateTester\uart_stable_point_scan.py --port COM3 --base 2000000
 
 假设 MCU 和 PC 正在 115200 通信，现在想跳到 2 Mbaud。若 PC 先把 COM 改成 2M 才发命令，仍在 115200 的 MCU 根本不一定读得懂。GUI 的策略是旧速率下发、旧速率确认、新速率再确认。
 
-![Old baud ACK, new baud READY or PING](docs/baud-handshake.svg)
+![旧速率 ACK、新速率 READY 或 PING](docs/baud-handshake-zh.svg)
 
 下面的顺序来自 [GUI L220–249](uart_rate_tester.py#L220-L249)、[L273–325](uart_rate_tester.py#L273-L325)、[L327–396](uart_rate_tester.py#L327-L396) 与 [MCU 命令处理 L177–216](../../src/app/uart_dma/uart_dma_demo.c#L177-L216)：
 
@@ -119,13 +119,13 @@ timeout = max(base_timeout, 8*wire_time + 0.010)
 
 ## 5. 看历史结果，不要只盯着最右端的波特率数字
 
-![Historical baud-state matrix](docs/historical-baud-matrix.svg)
+![历史波特率扫描阶段矩阵](docs/historical-baud-matrix-zh.svg)
 
 重读 [stable_point_scan_20260215_094537.csv](results/stable_point_scan_20260215_094537.csv) 的 63 行：21 个候选，每个 3 轮。2M 和 2.4M 都是 3/3 轮切换/压力测试记录 0% loss、0 timeout、0 mismatch；2.1/2.2/2.3M 的 9 轮，以及 2.5M 首轮是 `switch_fail:ping_new_fail`；2.5M 后两轮和 2.6–4M 的 45 轮是 `recover_base_fail`。合计 **6 轮成功、10 轮切换失败、47 轮无法恢复基准**。失败行填入的 300 timeout 是目标包数的失败占位，并没有执行对应的 300 包压力测试。记录与默认 400 包/轮也不一致，因此不要将两者混用，更不能把 47 行恢复失败当成 47 次测试过的较高速度。
 
 [逐点扫描](results/pointwise_2m_to_4m_20260215_015021.csv) 是不同流程：2M/2.4M 各 500 个成功包，约 59.897/59.750 kbps；2.1/2.2/2.3/2.5M 都是新速率 PING 失败，2.6–4M 的 15 个候选 ACK 失败。注意 ACK 失败发生在旧速率阶段，所以它没有验证目标 baud 的物理收发能力。
 
-![Wire rate versus archived echo](docs/echo-throughput.svg)
+![线路理论速率与历史回显吞吐量对比](docs/echo-throughput-zh.svg)
 
 [2M 长测](results/agent_2m_retest_20260215_013332.csv) 给出 3000/3000 包全对，384000 B 收回，50.255691 s：
 

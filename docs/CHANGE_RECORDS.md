@@ -462,3 +462,16 @@
 - Evidence: Read the three actual Python host tools, MCU command and divider/ring implementation, and 21 original CSVs (255 data rows, seven distinct schemas). Two cumulative GUI snapshot families verified.
 - Validation: From the tool directory `python docs/review_results.py` -> PASS: 63 stable rows split into 6 success / 10 switch failure / 47 base recovery failure, 3000-packet retest 61.127405 kbps, 2.4M rejected by current software arithmetic despite historical success; no serial I/O. SVGs rendered using Inkscape and visually checked; repository-relative links and line anchors checked. Original scripts, binaries, CSVs, firmware and configuration remain unchanged.
 - Boundary: Historical results not tied to a unique programmed image; divider model is not measured SCI clock/baud. No new CC-RX build, flash, port access or hardware test.
+
+
+## Record 2027-01-02-Chinese-figures
+- Date: 2027-01-02 (10:02 UTC)
+- Scope: Chinese figure localization for root and UartRateTester guides.
+- Related files: `README.md`, `tools/UartRateTester/README.md`, `docs/uart-byte-journey-zh.svg`, and `tools/UartRateTester/docs/{baud-handshake,echo-throughput,historical-baud-matrix}-zh.svg`.
+- Reason: Chinese readers should not have to read untranslated explanatory labels in the figures. Preserve source-code identifiers, protocol tokens, measured values and original English assets.
+- Validation evidence:
+  - Python XML parsing and original/new geometric element attribute comparison: all four variants passed.
+  - Numeric token comparison for each corresponding text/title/description: all four variants passed.
+  - Chinese README SVG path existence checks: all five links (including shared UART figure) passed.
+  - `inkscape <localized.svg> --export-type=png --export-filename=<render.png>`: all four exported; visual inspection of CJK text, arrows, labels and chart matrix found no clipped/overlapping text.
+- No MCU source, host software, compiler settings, archived CSV data or original figures changed. No firmware build or serial hardware test performed.
