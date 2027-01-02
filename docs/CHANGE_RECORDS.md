@@ -454,3 +454,11 @@
 - Reason: Make the existing detailed guide readable as a hands-on tutorial while preserving its source-specific settings, caveats and archived results.
 - Evidence: Checked current application, generated SCI/DMAC sources, and Python host routines; recreated 0x37 LSB-first wire frame and queue example, computed 8N1 timing and throughput arithmetic. Checked relative Markdown links and diagram source. No new target build, flash or hardware run.
 - Risk: None to firmware functionality; diagrams are conceptual rather than captured.
+
+
+## Record 2027-01-02-01
+- Date: 2027-01-02 CST
+- Scope: `tools/UartRateTester/README.md`, `README.en.md`, byte-identical `README.original.md`, three original explanatory SVGs and `docs/review_results.py` under that tool directory; the two project change records. Documentation and read-only offline audit only.
+- Evidence: Read the three actual Python host tools, MCU command and divider/ring implementation, and 21 original CSVs (255 data rows, seven distinct schemas). Two cumulative GUI snapshot families verified.
+- Validation: From the tool directory `python docs/review_results.py` -> PASS: 63 stable rows split into 6 success / 10 switch failure / 47 base recovery failure, 3000-packet retest 61.127405 kbps, 2.4M rejected by current software arithmetic despite historical success; no serial I/O. SVGs rendered using Inkscape and visually checked; repository-relative links and line anchors checked. Original scripts, binaries, CSVs, firmware and configuration remain unchanged.
+- Boundary: Historical results not tied to a unique programmed image; divider model is not measured SCI clock/baud. No new CC-RX build, flash, port access or hardware test.
